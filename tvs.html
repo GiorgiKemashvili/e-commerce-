@@ -124,13 +124,30 @@
       <!-- Navigation Links -->
       <nav class="navbar navbar-expand-md nav-links">
         <div class="container justify-content-center justify-content-md-between">
+         <!-- Mobile brand (left of hamburger) -->
+         <a class="navbar-brand-mobile d-md-none me-2" href="index.html">
+           <img src="images/Tech Market.png" alt="Tech Market" />
+         </a>
          <!-- Hamburger for mobile -->
-         <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
-           aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+         <button class="navbar-toggler ms-auto" type="button" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
            <span class="navbar-toggler-icon"></span>
          </button>
          <!-- Collapsible Menu -->
          <div class="collapse navbar-collapse justify-content-center" id="navMenu">
+           <!-- Mobile currency selector (visible only on small screens) -->
+           <div class="d-md-none w-100 text-center mb-2">
+             <div class="dropdown d-inline-block">
+               <button id="country-btn-mobile" class="btn btn-sm btn-outline-secondary dropdown-toggle p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                 <strong>საქართველო (GEL ლ)</strong>
+               </button>
+               <ul class="dropdown-menu">
+                 <li><a class="dropdown-item" href="#" onclick="updateCountry('Georgia', 'GEL ლ')">საქართველო (GEL ლ)</a></li>
+                 <li><a class="dropdown-item" href="#" onclick="updateCountry('Germany', 'EUR €')">გერმანია (EUR €)</a></li>
+                 <li><a class="dropdown-item" href="#" onclick="updateCountry('USA', 'USD $')">ამერიკა (USD $)</a></li>
+                 <li><a class="dropdown-item" href="#" onclick="updateCountry('UK', 'GBP £')">დიდი ბრიტანეთი (GPB £)</a></li>
+               </ul>
+             </div>
+           </div>
            <!-- SEARCHBAR (mobile only) -->
            <div class="input-group w-75 mx-auto mb-3 d-md-none">
              <input type="text" class="form-control" id="searchInputMobile" placeholder="პროდუქტების ძიება...">
@@ -153,7 +170,7 @@
 
   <div id="product-list" class="d-flex flex-wrap justify-content-center"></div>
 </div>
-<script defer src="/js/script.js"></script>
+<script defer src="js/script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {

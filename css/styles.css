@@ -97,6 +97,48 @@ html, body {
   }
 }
 
+/* Mobile navbar logo inside collapsed menu */
+.nav-menu-mobile-logo img {
+  height: 44px;
+  object-fit: contain;
+}
+
+@media (max-width: 520px) {
+  .nav-menu-mobile-logo img {
+    height: 38px;
+  }
+}
+
+/* Mobile small brand next to hamburger */
+.navbar-brand-mobile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.navbar-brand-mobile img {
+  height: 34px; /* small logo height */
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .navbar-brand-mobile img { height: 30px; }
+}
+
+/* Hide the main header logo on small screens so only the navbar mobile logo shows */
+@media (max-width: 768px) {
+  .logo { display: none !important; }
+  /* add comfortable spacing between mobile logo and hamburger */
+  .navbar-brand-mobile { margin-right: 2.2rem; }
+  .navbar-toggler { margin-left: 0; }
+}
+
+/* slightly reduce spacing on very narrow screens */
+@media (max-width: 520px) {
+  .navbar-brand-mobile { margin-right: 1.6rem; }
+}
+
 .search-btn {
   background-color: #ffffff;
   color: rgb(0, 0, 0);
@@ -154,6 +196,14 @@ html, body {
 .cart-badge {
   background-color: rgb(255, 255, 255) !important;
   color: rgb(0, 0, 0) !important;
+  padding: 0.25rem 0.5rem;
+  min-width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 0.95rem;
 }
 
 
@@ -820,6 +870,32 @@ html, body {
       border-top: 1px solid #eee;
     }
 
+    .chat-controls {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-price-selector {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      align-items: center;
+      border-top: 1px solid #f0f0f0;
+      background: #fafafa;
+    }
+
+    .chat-price-selector select {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+    }
+
+    .chat-price-selector button {
+      padding: 8px 10px;
+    }
+
     .chat-form input[type="text"] {
       flex: 1;
       padding: 10px 12px;
@@ -1281,6 +1357,27 @@ html, body {
   .cart-wrapper {
     flex-direction: row;
   }
+
+  /* Larger cart icon and spacing so badge and clear button fit nicely */
+  .cart-wrapper .bi-cart {
+    font-size: 1.8rem !important;
+    line-height: 1;
+  }
+  .cart-wrapper {
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  @media (max-width: 520px) {
+    .cart-wrapper .bi-cart {
+      font-size: 1.5rem !important;
+    }
+    .cart-badge {
+      min-width: 26px;
+      height: 26px;
+      font-size: 0.9rem;
+    }
+  }
 }
 
 
@@ -1362,4 +1459,40 @@ html, body {
 .username {
   font-size: 2rem;      
   font-weight: bold;    
+}
+/* Ensure product cards display uniformly and shop buttons align */
+/* Product grid: make product cards in #product-list equal-height and align actions */
+#product-list .card {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* allow flex children to control internal layout */
+}
+
+#product-list .card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto; /* let content grow so button can be pushed down */
+}
+
+/* push action buttons to the bottom of the card */
+#product-list .purchase-btn,
+#product-list .shop-btn,
+#product-list .card .btn {
+  margin-top: auto;
+  align-self: center; /* center buttons in product grid cards */
+}
+
+/* constrain images to avoid making cards uneven */
+#product-list .card-img-top {
+  max-height: 160px;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* fallback for other card-like areas we previously targeted */
+.product-box,
+.tv-card,
+.collection-box {
+  display: flex;
+  flex-direction: column;
 }

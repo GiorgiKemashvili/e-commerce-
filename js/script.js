@@ -4,8 +4,8 @@
 const allProducts = [
   { id: 1, category: "tvs", name: "Samsung 55'' 4K TV", price: 799, image: "https://i5.walmartimages.com/seo/SAMSUNG-55-Class-CU7000B-Crystal-UHD-4K-Smart-Television-UN55CU7000BXZA_76061f73-bf65-4f71-934a-c42e5ffa8338.9fd15e6bb578750ebdde8027bfdd3bdc.jpeg", description: "Crystal UHD 4K Smart TV" },
   { id: 2, category: "tvs", name: "LG 65'' OLED", price: 1299, image: "https://pcshop.ge/wp-content/uploads/I33360-300x300.jpg", description: "OLED 4K, perfect blacks, 120Hz" },
-  { id: 3, category: "tvs", name: "Sony Bravia 3 50” K-50S30 Smart Android 4K", price: 7327.00, image: "https://pcshop.ge/wp-content/uploads/2025/10/I35803-300x300.jpg", description: "4K Smart TV, 4K Processor X1." },
-  { id: 4, category: "tvs", name: "Hisense 58” 58E7Q Smart 4K", price: 7424.00, image: "https://pcshop.ge/wp-content/uploads/2025/11/I35911.jpg", description: "4K QLED Smart TV." },
+  { id: 3, category: "tvs", name: "Sony Bravia 3 50” K-50S30", price: 7327.00, image: "https://pcshop.ge/wp-content/uploads/2025/10/I35803-300x300.jpg", description: "4K Smart TV, 4K Processor X1." },
+  { id: 4, category: "tvs", name: "Hisense 58” 58E7Q Smart", price: 7424.00, image: "https://pcshop.ge/wp-content/uploads/2025/11/I35911.jpg", description: "4K QLED Smart TV." },
   
   
 
@@ -16,9 +16,78 @@ const allProducts = [
 
   { id: 9, category: "headphones", name: "Sony WH-1000XM4", price: 349, image: "https://imgstore.alta.ge/images/400/120/120131_1607_3.webp", description: "Noise cancelling headphones" },
   { id: 10, category: "headphones", name: "AirPods Pro 2", price: 249, image: "https://cdn0.it4profit.com/s3size/el:t/rt:fill/w:900/plain/s3://cms/product/32/b8/32b8b73b2b5874026aadfb4c4a4f403f/250408160013834684.webp", description: "ANC wireless earbuds" },
-  { id: 11, category: "headphones", name: "HyperX Cloud Alpha Black/Red", price: 2432.00, image: "https://pcshop.ge/wp-content/uploads/I31830-300x300.jpg", description: "HyperX Cloud Alpha Pro."},
+  { id: 11, category: "headphones", name: "HyperX Cloud Alpha", price: 2432.00, image: "https://pcshop.ge/wp-content/uploads/I31830-300x300.jpg", description: "HyperX Cloud Alpha Pro."},
   { id: 12, category: "headphones", name: "Sony WH-CH520 Bluetooth", price: 354.00, image: "https://pcshop.ge/wp-content/uploads/I33410-300x300.jpg", description: "Sony WH-CH520." },
 ];
+
+// =============================
+// Currency / Pricing utilities
+// =============================
+const exchangeRates = {
+  USD: 1,
+  EUR: 0.93,
+  GBP: 0.80,
+  GEL: 2.85
+};
+
+let currentCurrency = {
+  code: localStorage.getItem('currencyCode') || 'USD',
+  symbol: localStorage.getItem('currencySymbol') || '$',
+  rate: exchangeRates[localStorage.getItem('currencyCode')] || 1
+};
+
+function setCurrency(code, symbol) {
+  currentCurrency.code = code;
+  currentCurrency.symbol = symbol;
+  currentCurrency.rate = exchangeRates[code] || 1;
+  localStorage.setItem('currencyCode', code);
+  localStorage.setItem('currencySymbol', symbol);
+  updateDisplayedPrices();
+}
+
+// Update chatbot price selector option labels to match current currency
+function updatePriceSelectorLabels() {
+  const sel = document.getElementById('chatbot-price');
+  if (!sel) return;
+  for (const opt of sel.options) {
+    const low = opt.getAttribute('data-low');
+    const high = opt.getAttribute('data-high');
+    if (!low) continue; // skip 'any'
+    const lowN = Number(low) || 0;
+    if (high === '+' || high === 'Infinity') {
+      opt.text = `${formatPrice(lowN)}+`;
+    } else {
+      const highN = Number(high) || 0;
+      opt.text = `${formatPrice(lowN)} - ${formatPrice(highN)}`;
+    }
+  }
+}
+
+function formatPrice(priceUsd) {
+  const converted = (Number(priceUsd) * (currentCurrency.rate || 1));
+  // GEL often displayed without decimals, but keep 2 decimals for consistency
+  return `${currentCurrency.symbol}${converted.toFixed(2)}`;
+}
+
+function updateDisplayedPrices() {
+  // Update product cards and any element with data-price-usd
+  document.querySelectorAll('[data-price-usd]').forEach(el => {
+    const usd = Number(el.getAttribute('data-price-usd')) || 0;
+    el.innerText = formatPrice(usd);
+  });
+  // Fallback: update any element with class 'price' that doesn't have data-price-usd
+  document.querySelectorAll('.price').forEach(el => {
+    if (el.hasAttribute('data-price-usd')) return; // already handled
+    const text = el.innerText || el.textContent || '';
+    const match = text.replace(/,/g, '').match(/([0-9]+(?:\.[0-9]+)?)/);
+    if (match) {
+      const usd = Number(match[1]) || 0;
+      el.innerText = formatPrice(usd);
+      // set data for future updates
+      el.setAttribute('data-price-usd', usd);
+    }
+  });
+}
 
 
 // ======================================================
@@ -72,7 +141,7 @@ function loadProducts(category = "", search = "") {
         <div class="card-body text-center">
           <h5>${product.name}</h5>
           <p>${product.description || ""}</p>
-          <p class="fw-bold">$${product.price}</p>
+          <p class="fw-bold price" data-price-usd="${product.price}">${formatPrice(product.price)}</p>
           <button class="btn btn-info purchase-btn text-white">კალათაში დამატება</button>
         </div>
       </div>
@@ -133,6 +202,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const messagesEl = document.getElementById("chatbot-messages");
   const form = document.getElementById("chatbot-form");
   const input = document.getElementById("chatbot-input");
+  const priceSelect = document.getElementById("chatbot-price");
+  const priceApply = document.getElementById("chatbot-price-apply");
 
   if (!root || !toggle || !windowEl || !messagesEl || !form || !input) return;
 
@@ -166,20 +237,51 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const productList = (typeof allProducts !== 'undefined') ? allProducts : [];
+  let currentPriceRange = 'any';
+
+  function parsePriceRange(val) {
+    if (!val || val === 'any') return [0, Infinity];
+    if (val.endsWith('+')) {
+      const low = parseFloat(val.replace('+','')) || 0;
+      return [low, Infinity];
+    }
+    const parts = val.split('-');
+    const low = parseFloat(parts[0]) || 0;
+    const high = parseFloat(parts[1]) || Infinity;
+    return [low, high];
+  }
+
+  function priceSearchReply(rangeVal) {
+    const [low, high] = parsePriceRange(rangeVal);
+    const matches = productList.filter(p => {
+      const price = Number(p.price) || 0;
+      return price >= low && price <= high;
+    });
+    if (matches.length === 0) return "No products found in that price range. Try a different range.";
+    const lines = matches.slice(0,6).map(m => {
+      const searchUrl = `products.html?search=${encodeURIComponent(m.name)}`;
+      return `<strong>${m.name}</strong> — ${formatPrice(m.price)} <a href="${searchUrl}" onclick="event.stopPropagation()">View</a>`;
+    });
+    return `Found ${matches.length} product(s) in that range:<br>` + lines.join("<br>");
+  }
 
   function simpleSearchReply(query) {
     const q = query.toLowerCase();
+    const [low, high] = parsePriceRange(currentPriceRange);
     const matches = productList.filter(p => {
-      return (p.name && p.name.toLowerCase().includes(q)) ||
+      const matchesText = (p.name && p.name.toLowerCase().includes(q)) ||
              (p.category && p.category.toLowerCase().includes(q)) ||
              (p.description && p.description.toLowerCase().includes(q));
+      const price = Number(p.price) || 0;
+      const matchesPrice = price >= low && price <= high;
+      return matchesText && matchesPrice;
     });
 
     if (matches.length === 0) return "I couldn't find matching products — try different keywords (e.g., 'headphones', '4K TV').";
 
     const lines = matches.slice(0,5).map(m => {
       const searchUrl = `products.html?search=${encodeURIComponent(m.name)}`;
-      return `<strong>${m.name}</strong> — $${m.price} <a href="${searchUrl}" onclick="event.stopPropagation()">View</a>`;
+      return `<strong>${m.name}</strong> — ${formatPrice(m.price)} <a href="${searchUrl}" onclick="event.stopPropagation()">View</a>`;
     });
     return `Found ${matches.length} match(es):<br>` + lines.join("<br>");
   }
@@ -196,21 +298,90 @@ document.addEventListener("DOMContentLoaded", () => {
     return null;
   }
 
+  // Build a brand set from product names and detect brand words in user text
+  function buildBrandSet() {
+    const s = new Set();
+    productList.forEach(p => {
+      if (!p.name) return;
+      const first = String(p.name).split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (first) s.add(first);
+    });
+    return s;
+  }
+
+  const brandSet = buildBrandSet();
+
+  function findBrandFromText(t) {
+    if (!t) return null;
+    for (const b of brandSet) {
+      if (t.includes(b)) return b;
+    }
+    return null;
+  }
+
   function generateReply(text) {
     const t = text.toLowerCase();
     // Treat "find me <category>" as a recommendation request
     if (/find me/.test(t)) {
       const cat = findCategoryFromText(t);
       if (cat) {
-        const picks = productList.filter(p => p.category && p.category.toLowerCase() === cat).slice(0,5);
+        const [lowF, highF] = parsePriceRange(currentPriceRange);
+        const picks = productList.filter(p => p.category && p.category.toLowerCase() === cat)
+                                .filter(p => {
+                                  const price = Number(p.price) || 0;
+                                  return price >= lowF && price <= highF;
+                                }).slice(0,5);
         if (picks.length === 0) return `I don't have products in the ${cat} category right now.`;
         const pageMap = {headphones: 'headphones.html', speakers: 'speakers.html', tvs: 'tvs.html'};
         const pageLink = pageMap[cat] || 'products.html';
-        return `Recommended ${cat}:<br>` + picks.map(p => `<strong>${p.name}</strong> — $${p.price} <a href="${pageLink}?search=${encodeURIComponent(p.name)}">View</a>`).join("<br>");
+        return `Recommended ${cat}:<br>` + picks.map(p => `<strong>${p.name}</strong> — ${formatPrice(p.price)} <a href="${pageLink}?search=${encodeURIComponent(p.name)}">View</a>`).join("<br>");
       }
       // if no category found, fall back to search
       return simpleSearchReply(text);
     }
+    
+      // Handle plain "find <term>" (e.g. "find headphones") and apply price filter
+      const findMatch = t.match(/^find\s+(.*)/);
+      if (findMatch) {
+        const rest = findMatch[1].trim();
+        const restLower = rest.toLowerCase();
+        // If user asked for a direct product name, return exact/partial matches first
+        const [lowP, highP] = parsePriceRange(currentPriceRange);
+        const directMatches = productList.filter(p => p.name && p.name.toLowerCase().includes(restLower))
+                                     .filter(p => {
+                                       const price = Number(p.price) || 0;
+                                       return price >= lowP && price <= highP;
+                                     });
+        if (directMatches.length > 0) {
+          return `Found ${directMatches.length} product(s) matching "${rest}" (price filter applied):<br>` + directMatches.slice(0,6).map(p => `<strong>${p.name}</strong> — ${formatPrice(p.price)} <a href="products.html?search=${encodeURIComponent(p.name)}">View</a>`).join("<br>");
+        }
+        const cat = findCategoryFromText(rest) || findCategoryFromText(t);
+        const brand = findBrandFromText(rest) || findBrandFromText(t);
+        if (brand) {
+          const [lowB, highB] = parsePriceRange(currentPriceRange);
+          const picks = productList.filter(p => p.name && p.name.toLowerCase().includes(brand))
+                                  .filter(p => {
+                                    const price = Number(p.price) || 0;
+                                    return price >= lowB && price <= highB;
+                                  }).slice(0,6);
+          if (picks.length === 0) return `I couldn't find products for ${brand} in that price range.`;
+          return `Found ${picks.length} ${brand.toUpperCase()} product(s) (price filter applied):<br>` + picks.map(p => `<strong>${p.name}</strong> — ${formatPrice(p.price)} <a href="products.html?search=${encodeURIComponent(p.name)}">View</a>`).join("<br>");
+        }
+        if (cat) {
+          const [lowF, highF] = parsePriceRange(currentPriceRange);
+          const picks = productList.filter(p => p.category && p.category.toLowerCase() === cat)
+                                  .filter(p => {
+                                    const price = Number(p.price) || 0;
+                                    return price >= lowF && price <= highF;
+                                  }).slice(0,5);
+          if (picks.length === 0) return `I don't have products in the ${cat} category right now.`;
+          const pageMap = {headphones: 'headphones.html', speakers: 'speakers.html', tvs: 'tvs.html'};
+          const pageLink = pageMap[cat] || 'products.html';
+          return `Found ${picks.length} in ${cat} (price filter applied):<br>` + picks.map(p => `<strong>${p.name}</strong> — ${formatPrice(p.price)} <a href="${pageLink}?search=${encodeURIComponent(p.name)}">View</a>`).join("<br>");
+        }
+        // if not a known category or brand, run a text search limited by price
+        return simpleSearchReply(rest);
+      }
 
     if (/(find|search|do you have|looking for|show me)/.test(t)) {
       return simpleSearchReply(text);
@@ -218,19 +389,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (/(recommend|suggest|recommendation)/.test(t)) {
       const cat = findCategoryFromText(t);
+      const brand = findBrandFromText(t);
       let picks = [];
       if (cat) {
-        picks = productList.filter(p => p.category && p.category.toLowerCase() === cat).slice(0,5);
+        const [lowR, highR] = parsePriceRange(currentPriceRange);
+        picks = productList.filter(p => p.category && p.category.toLowerCase() === cat)
+                          .filter(p => {
+                            const price = Number(p.price) || 0;
+                            return price >= lowR && price <= highR;
+                          }).slice(0,5);
         if (picks.length === 0) return `I don't have products in the ${cat} category right now.`;
         const pageMap = {headphones: 'headphones.html', speakers: 'speakers.html', tvs: 'tvs.html'};
         const pageLink = pageMap[cat] || 'products.html';
-        return `Recommended ${cat}:<br>` + picks.map(p => `<strong>${p.name}</strong> — $${p.price} <a href="${pageLink}?search=${encodeURIComponent(p.name)}">View</a>`).join("<br>");
+        return `Recommended ${cat}:<br>` + picks.map(p => `<strong>${p.name}</strong> — ${formatPrice(p.price)} <a href="${pageLink}?search=${encodeURIComponent(p.name)}">View</a>`).join("<br>");
+      }
+
+      if (brand) {
+        const [lowB, highB] = parsePriceRange(currentPriceRange);
+        picks = productList.filter(p => p.name && p.name.toLowerCase().includes(brand))
+                          .filter(p => {
+                            const price = Number(p.price) || 0;
+                            return price >= lowB && price <= highB;
+                          }).slice(0,5);
+        if (picks.length === 0) return `I couldn't find ${brand.toUpperCase()} products in that price range.`;
+        return `Recommended ${brand.toUpperCase()}:<br>` + picks.map(p => `<strong>${p.name}</strong> — ${formatPrice(p.price)} <a href="products.html?search=${encodeURIComponent(p.name)}">View</a>`).join("<br>");
       }
 
       // no category specified -> global picks
-      picks = productList.slice(0,3);
+      const [lowG, highG] = parsePriceRange(currentPriceRange);
+      picks = productList.filter(p => {
+        const price = Number(p.price) || 0;
+        return price >= lowG && price <= highG;
+      }).slice(0,3);
       if (picks.length === 0) return "I don't have product data right now, but I can help with search queries.";
-      return "I recommend:<br>" + picks.map(p => `<strong>${p.name}</strong> — $${p.price} <a href=\"products.html?search=${encodeURIComponent(p.name)}\">View</a>`).join("<br>");
+      return "I recommend:<br>" + picks.map(p => `<strong>${p.name}</strong> — ${formatPrice(p.price)} <a href=\"products.html?search=${encodeURIComponent(p.name)}\">View</a>`).join("<br>");
     }
 
     if (/(cart|basket|how many items)/.test(t)) {
@@ -256,6 +448,27 @@ document.addEventListener("DOMContentLoaded", () => {
       appendMessage(reply, "bot");
     }, 700);
   });
+
+  // Price selector handling
+  if (priceApply && priceSelect) {
+    // update current price on change so subsequent queries use it
+    priceSelect.addEventListener('change', () => {
+      currentPriceRange = priceSelect.value;
+    });
+
+    priceApply.addEventListener('click', (e) => {
+      e.preventDefault();
+      const val = priceSelect.value;
+      currentPriceRange = val;
+      appendMessage(`Price: <strong>${priceSelect.options[priceSelect.selectedIndex].text}</strong>`, 'user');
+      const typing = appendMessage('...', 'bot');
+      setTimeout(() => {
+        const reply = priceSearchReply(val);
+        typing.remove();
+        appendMessage(reply, 'bot');
+      }, 400);
+    });
+  }
 
   setTimeout(() => {
     appendMessage("Welcome! Ask me to find products, get recommendations, or check your cart. Try: 'Recommend headphones'", "bot");
@@ -318,7 +531,50 @@ function updateCountry(country, currency) {
   if (button) {
     button.innerHTML = `<strong>${country} (${currency})</strong>`;
   }
-}
+
+  // parse currency code and symbol (currency param looks like 'USD $' or 'GEL ლ')
+  const parts = String(currency || '').split(' ');
+  const code = parts[0] || 'USD';
+  const symbol = parts.slice(1).join(' ') || '$';
+  setCurrency(code, symbol);
+  }
+
+// initialize currency UI and prices on load
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('country-btn');
+  if (btn) btn.innerHTML = `<strong>${currentCurrency.code} (${currentCurrency.symbol})</strong>`;
+  // update any prices that are rendered on the page
+  updateDisplayedPrices();
+  // update chatbot selector labels if present
+  updatePriceSelectorLabels();
+});
+
+// Delegate clicks on dropdown items that use inline onclick="updateCountry(...)"
+document.addEventListener('click', (ev) => {
+  const a = ev.target.closest && ev.target.closest('.dropdown-menu .dropdown-item');
+  if (!a) return;
+  const onclick = a.getAttribute && a.getAttribute('onclick');
+  if (!onclick || !onclick.includes('updateCountry')) return;
+  ev.preventDefault();
+  try {
+    const m = onclick.match(/updateCountry\s*\(([^)]+)\)/);
+    if (!m) return;
+    // split args, remove surrounding quotes and whitespace
+    const args = m[1].split(',').map(s => s.trim().replace(/^['"]|['"]$/g, ''));
+    updateCountry(args[0] || 'USA', args[1] || 'USD $');
+  } catch (e) {
+    console.error('Failed to parse updateCountry onclick:', e);
+  }
+});
+
+// Ensure selector labels update whenever currency changes
+// wrap setCurrency to also refresh selector labels
+const _origSetCurrency = setCurrency;
+setCurrency = function(code, symbol) {
+  _origSetCurrency(code, symbol);
+  try { updatePriceSelectorLabels(); } catch (e) {}
+};
+
 
 
 // ======================================================
@@ -695,19 +951,27 @@ document.addEventListener("DOMContentLoaded", () => {
     navMenu.classList.add("fade-enabled");
     const bsCollapse = new bootstrap.Collapse(navMenu, { toggle: false });
 
-    toggler.addEventListener("click", () => {
-      if (navMenu.classList.contains("show")) {
-        navMenu.classList.add("is-fading");
-        const onEnd = (ev) => {
-          if (ev.propertyName !== "opacity") return;
-          navMenu.removeEventListener("transitionend", onEnd);
-          navMenu.classList.remove("is-fading");
-          bsCollapse.hide();
-        };
-        navMenu.addEventListener("transitionend", onEnd);
-      } else {
-        bsCollapse.show();
-      }
+    // Use Bootstrap's collapse toggle and hook into its events so the mobile
+    // menu opens/closes reliably and we can run a fade animation on hide.
+    toggler.addEventListener("click", (e) => {
+      e.preventDefault();
+      bsCollapse.toggle();
+    });
+
+    // Update toggler aria-expanded when Bootstrap shows/hides the collapse
+    navMenu.addEventListener('show.bs.collapse', () => {
+      toggler.setAttribute('aria-expanded', 'true');
+    });
+    navMenu.addEventListener('shown.bs.collapse', () => {
+      // cleanup any fade class
+      navMenu.classList.remove('is-fading');
+    });
+    navMenu.addEventListener('hide.bs.collapse', () => {
+      navMenu.classList.add('is-fading');
+    });
+    navMenu.addEventListener('hidden.bs.collapse', () => {
+      toggler.setAttribute('aria-expanded', 'false');
+      navMenu.classList.remove('is-fading');
     });
   }
 
