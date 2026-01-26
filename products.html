@@ -52,7 +52,7 @@
       <i class="bi bi-search"></i>
       </button>
     </div>
-      
+    
       
 
       <!-- Country / Account / Cart -->
@@ -69,7 +69,6 @@
             <li><a class="dropdown-item" href="#" onclick="updateCountry('UK', 'GBP £')">დიდი ბრიტანეთი (GPB £)</a></li>
           </ul>
         </div>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         <div class="vr text-white"></div>
       <!-- Header section -->
   <div class="text-end small">
@@ -118,33 +117,19 @@
            </div>
          </div>
        </div>
+       <div class="container mt-4">
+        <div id="search-results" class="d-flex flex-wrap justify-content-start"></div>
+       </div>
       <!-- Navigation Links -->
       <nav class="navbar navbar-expand-md nav-links">
         <div class="container justify-content-center justify-content-md-between">
-         <!-- Mobile brand (left of hamburger) -->
-         <a class="navbar-brand-mobile d-md-none me-2" href="index.html">
-           <img src="images/Tech Market.png" alt="Tech Market" />
-         </a>
          <!-- Hamburger for mobile -->
-         <button class="navbar-toggler ms-auto" type="button" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+         <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+           aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
            <span class="navbar-toggler-icon"></span>
          </button>
          <!-- Collapsible Menu -->
          <div class="collapse navbar-collapse justify-content-center" id="navMenu">
-           <!-- Mobile currency selector (visible only on small screens) -->
-           <div class="d-md-none w-100 text-center mb-2">
-             <div class="dropdown d-inline-block">
-               <button id="country-btn-mobile" class="btn btn-sm btn-outline-secondary dropdown-toggle p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                 <strong>საქართველო (GEL ლ)</strong>
-               </button>
-               <ul class="dropdown-menu">
-                 <li><a class="dropdown-item" href="#" onclick="updateCountry('Georgia', 'GEL ლ')">საქართველო (GEL ლ)</a></li>
-                 <li><a class="dropdown-item" href="#" onclick="updateCountry('Germany', 'EUR €')">გერმანია (EUR €)</a></li>
-                 <li><a class="dropdown-item" href="#" onclick="updateCountry('USA', 'USD $')">ამერიკა (USD $)</a></li>
-                 <li><a class="dropdown-item" href="#" onclick="updateCountry('UK', 'GBP £')">დიდი ბრიტანეთი (GPB £)</a></li>
-               </ul>
-             </div>
-           </div>
            <!-- SEARCHBAR (mobile only) -->
            <div class="input-group w-75 mx-auto mb-3 d-md-none">
              <input type="text" class="form-control" id="searchInputMobile" placeholder="პროდუქტების ძიება...">
@@ -167,8 +152,86 @@
 
   <div id="product-list" class="d-flex flex-wrap justify-content-center"></div>
 </div>
-<script defer src="js/script.js"></script>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title">🛒 გადახდა</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="cartSummary" class="mb-3 p-3 bg-light rounded">
+          <h6 class="fw-bold">შეკვეთის შეჯამება</h6>
+          <p id="cartItemsInfo" class="text-muted mb-0">0 ნივთი კალათაში</p>
+        </div>
+
+        <h6 class="fw-bold mb-3">აირჩიეთ გადახდის მეთოდი</h6>
+        <div class="d-grid gap-2 mb-3">
+          <button type="button" class="btn btn-outline-primary payment-method-btn" data-method="visa">
+            <i class="bi bi-credit-card"></i> VISA
+          </button>
+          <button type="button" class="btn btn-outline-primary payment-method-btn" data-method="mastercard">
+            <i class="bi bi-credit-card"></i> MasterCard
+          </button>
+          <button type="button" class="btn btn-outline-primary payment-method-btn" data-method="amex">
+            <i class="bi bi-credit-card"></i> Amex
+          </button>
+          <button type="button" class="btn btn-outline-primary payment-method-btn" data-method="paypal">
+            <i class="bi bi-wallet2"></i> PayPal
+          </button>
+        </div>
+
+        <div id="paymentForm" style="display: none;">
+          <hr>
+          <h6 class="fw-bold mb-3">შეიყვანეთ ბარათის დეტალები</h6>
+          <form id="creditCardForm">
+            <div class="mb-3">
+              <label for="cardName" class="form-label">სახელი გვარი</label>
+              <input type="text" class="form-control" id="cardName" placeholder="გიორგი ქემაშვილი" required>
+            </div>
+            <div class="mb-3">
+              <label for="cardNumber" class="form-label">ბარათის ნომერი</label>
+              <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="expiryDate" class="form-label">ვადა (MM/YY)</label>
+                <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="cvv" class="form-label">CVV</label>
+                <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="4" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-success w-100">ყიდვის დასრულება</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Success Message Modal -->
+<div id="successModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content text-center">
+      <div class="modal-body p-5">
+        <div style="font-size: 3rem; color: #28a745; margin-bottom: 20px;">
+          ✓
+        </div>
+        <h4 class="fw-bold text-success mb-3">ტრანზაქცია შესრულებულია!</h4>
+        <p class="text-muted mb-1">გმადლობთ ყიდვისთვის.</p>
+        <p id="successMessage" class="text-muted mb-4">თქვენი გადახდა დამუშავდა.</p>
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">დახურვა</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer src="js/script.js"></script>
 <script>
  document.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);

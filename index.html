@@ -51,7 +51,7 @@
       <i class="bi bi-search"></i>
       </button>
     </div>
-      
+    
       
 
       <!-- ქვეყანა / ანგარიში / კალათა -->
@@ -68,7 +68,6 @@
             <li><a class="dropdown-item" href="#" onclick="updateCountry('UK', 'GBP £')">დიდი ბრიტანეთი (GPB £)</a></li>
           </ul>
         </div>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         <div class="vr text-white"></div>
       <!-- Headerის სექცია -->
   <div class="text-end small">
@@ -79,77 +78,55 @@
   </span><br />
   <a href="#" class="link fw-bold my-account">ჩემი ანგარიში</a>
   </div>
+      <div id="loginModal" class="modal2">
+       <div class="modal2-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>შესვლა / რეგისტრაცია</h2>
 
-<!-- Modal -->
-  <div id="loginModal" class="modal2">
-   <div class="modal2-content">
-    <span class="close" id="closeModal">&times;</span>
-    <h2>შესვლა / რეგისტრაცია</h2>
-
-    <form id="signupForm">
-      <h3>რეგისტრაცია</h3>
-      <input type="text" id="signupUsername" placeholder="Username" required />
-      <input type="email" id="signupEmail" placeholder="Email" required />
-      <input type="password" id="signupPassword" placeholder="Password" required />
-      <button type="submit">რეგისტრაცია</button>
-    </form>
-
-    <hr />
-
-    <form id="loginForm">
-      <h3>შესვლა</h3>
-      <input type="email" id="loginEmail" placeholder="Email" required />
-      <input type="password" id="loginPassword" placeholder="Password" required />
-      <button type="submit">შესვლა</button>
-    </form>
-   </div>
- </div>
-                  <!-- Account Popup -->
-                <div id="accountPopup" class="popup" style="display: none;">
-                 <p>მოგესალმებით, <span id="displayUsername"></span>!</p>
-                </div>
-              <div class="vr text-white"></div>
+        <form id="signupForm">
+          <h3>რეგისტრაცია</h3>
+          <input type="text" id="signupUsername" placeholder="Username" required />
+          <input type="email" id="signupEmail" placeholder="Email" required />
+          <input type="password" id="signupPassword" placeholder="Password" required />
+          <button type="submit">რეგისტრაცია</button>
+        </form>
+        <hr />
+        <form id="loginForm">
+          <h3>შესვლა</h3>
+          <input type="email" id="loginEmail" placeholder="Email" required />
+          <input type="password" id="loginPassword" placeholder="Password" required />
+          <button type="submit">შესვლა</button>
+        </form>
+       </div>
+     </div>
+           <!-- ანგარიშის განყოფილება -->
+        <div id="accountPopup" class="popup" style="display: none;">
+           <p>მოგესალმებით, <span id="displayUsername"></span>!</p>
+        </div>
+          <div class="vr text-white"></div>
             <div class="cart-wrapper d-flex align-items-center gap-1">
               <button id="clear-cart" class="btn btn-sm btn-outline-light cart-clear">წაშლა</button>
               <i class="bi bi-cart" style="font-size: 1.4rem;"></i>
               <span id="cart-count" class="badge cart-badge">0</span>
             </div>
-           </div>
-         </div>
-       </div>
-       <div class="container mt-4">
-        <div id="search-results" class="d-flex flex-wrap justify-content-start"></div>
-        </div>
+    </div>
+   </div>
+   </div>
+   <div class="container mt-4">
+    <div id="search-results" class="d-flex flex-wrap justify-content-start"></div>
+    </div>
       <!--ნავიგაციის ლინკები -->
       <nav class="navbar navbar-expand-md nav-links">
         <div class="container justify-content-center justify-content-md-between">
-         <!-- Mobile brand (left of hamburger) -->
-         <a class="navbar-brand-mobile d-md-none me-2" href="index.html">
-           <img src="images/Tech Market.png" alt="Tech Market" />
-         </a>
          <!-- Hamburger for mobile -->
-         <button class="navbar-toggler ms-auto" type="button"
-          aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+         <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+           aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+           <span class="navbar-toggler-icon"></span>
+         </button>
          <!-- Collapsible Menu -->
          <div class="collapse navbar-collapse justify-content-center" id="navMenu">
-           <!-- Mobile currency selector (visible only on small screens) -->
-           <div class="d-md-none w-100 text-center mb-2">
-             <div class="dropdown d-inline-block">
-               <button id="country-btn-mobile" class="btn btn-sm btn-outline-secondary dropdown-toggle p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                 <strong>საქართველო (GEL ლ)</strong>
-               </button>
-               <ul class="dropdown-menu">
-                 <li><a class="dropdown-item" href="#" onclick="updateCountry('Georgia', 'GEL ლ')">საქართველო (GEL ლ)</a></li>
-                 <li><a class="dropdown-item" href="#" onclick="updateCountry('Germany', 'EUR €')">გერმანია (EUR €)</a></li>
-                 <li><a class="dropdown-item" href="#" onclick="updateCountry('USA', 'USD $')">ამერიკა (USD $)</a></li>
-                 <li><a class="dropdown-item" href="#" onclick="updateCountry('UK', 'GBP £')">დიდი ბრიტანეთი (GPB £)</a></li>
-               </ul>
-             </div>
-           </div>
            <ul class="navbar-nav text-center gap-4 py-3 py-md-0">
-             <li class="nav-item"><a class="nav-link active" href="index.html">მთავარი</a></li>
+             <li class="na cv-item"><a class="nav-link active" href="index.html">მთავარი</a></li>
              <li class="nav-item"><a class="nav-link" href="#our_collections">კოლექცია</a></li>
              <li class="nav-item"><a class="nav-link" href="#about_us">ჩვენს შესახებ</a></li>
            </ul>
@@ -225,8 +202,7 @@
   <div id="product-list" class="d-flex flex-wrap justify-content-center"></div>
   </div> -->
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Bootstrap JS (moved to page bottom) -->
  </div>
 
    <div class="containers-section"> 
@@ -238,7 +214,7 @@
                <div class="custom-card" style="background-color: #f7c40b;">
                  <h4>ახალი ტელევიზორები</h4>
                  <p>
-                   ისარგებლეთ<strong> <span class="price" data-price-usd="100">100</span> დოლარამდე</strong> ფასდაკლებით ბოლო 4K მოდელებზე.<br>
+                   ისარგებლეთ<strong>$100 დოლარამდე </strong>ფასდაკლებით ბოლო 4K მოდელებზე.<br>
                   <strong>რაოდენობა შეზღუდულია</strong>.
                  </p>
                  <a href="tvs.html" class="btn btn-light text-danger fw-bold">ტელევიზორები</a>
@@ -573,7 +549,7 @@
                 <img src="https://pcshop.ge/wp-content/uploads/2025/09/I35302-300x300.jpg" alt="TV 1">
                 <p class="text-muted small mt-2 mb-0">Skyworth</p>
                 <h6>Skyworth 60G65H ეკრანი 4K რეზოლუციით</h6>
-                <p class="text-success mb-0"><span class="price" data-price-usd="1234.00">1234.00</span></p>
+                <p class="text-success mb-0">$1234.00</p>
                 <p>⭐⭐⭐⭐</p>
                 <p class="text-primary tv-stock">● მარაგშია, 46 რაოდენობა</p>
               </div>
@@ -581,7 +557,7 @@
                 <img src="https://pcshop.ge/wp-content/uploads/2025/10/I35803-300x300.jpg" alt="TV 2">
                 <p class="text-muted small mt-2 mb-0">SONY</p>
                 <h6>Sony Bravia 3 50” K-50S30 Smart Android 4K</h6>
-                <p class="text-success"><span class="price" data-price-usd="7327.00">7327.00</span></p>
+                <p class="text-success">$7327.00</p>
                 <p>⭐⭐⭐⭐⭐</p>
                 <p class="text-primary tv-stock">● მარაგშია, 13 რაოდენობა</p>
               </div>
@@ -589,7 +565,7 @@
                 <img src="https://pcshop.ge/wp-content/uploads/I32376.jpg" alt="TV 3">
                 <p class="text-muted small mt-2 mb-0">Hisense</p>
                 <h6>Hisense 50” 50A6N Smart 4K</h6>
-                <p class="text-success"><span class="price" data-price-usd="4324.00">4324.00</span></p>
+                <p class="text-success">$4324.00</p>
                 <p>⭐⭐⭐⭐</p>
                 <p class="text-danger tv-stock">● იჩქარეთ! მხოლოდ 3 დარჩა</p>
               </div>
@@ -597,7 +573,7 @@
                 <img src="https://pcshop.ge/wp-content/uploads/I31919-300x300.jpg" alt="TV 4">
                 <p class="text-muted small mt-2 mb-0">Samsung</p>
                 <h6>Samsung 75” UE75DU7100UXRU Smart 4K</h6>
-                <p class="text-success"><span class="price" data-price-usd="30837.00">30837.00</span></p>
+                <p class="text-success">$30837.00</p>
                 <p>⭐⭐⭐⭐</p>
                 <p class="text-primary tv-stock">● მარაგშია, 145 რაოდენობა</p>
               </div>
@@ -611,7 +587,7 @@
                 <img src="https://pcshop.ge/wp-content/uploads/I32428-300x300.jpg" alt="TV 5">
                 <p class="text-muted small mt-2 mb-0">Hisense</p>
                 <h6>Hisense 55” 55A7NQ Smart 4K</h6>
-                <p class="text-success"><span class="price" data-price-usd="6734.00">6734.00</span></p>
+                <p class="text-success">$6734.00</p>
                 <p>⭐⭐⭐⭐⭐</p>
                 <p class="text-danger tv-stock">● იჩქარეთ მხოლოდ 2 დარჩა</p>
               </div>
@@ -619,7 +595,7 @@
                 <img src="https://pcshop.ge/wp-content/uploads/I33360-300x300.jpg" alt="TV 6">
                 <p class="text-muted small mt-2 mb-0">LG</p>
                 <h6>LG 55” 55NANO80T6AU Smart 4K</h6>
-                <p class="text-success"><span class="price" data-price-usd="24454.00">24454.00</span></p>
+                <p class="text-success">$24454.00</p>
                 <p>⭐⭐⭐⭐</p>
                 <p class="text-primary tv-stock">● მარაგშია, 15 დარჩა</p>
               </div>
@@ -627,7 +603,7 @@
                 <img src="https://pcshop.ge/wp-content/uploads/I34076-300x300.jpg" alt="TV 7">
                 <p class="text-muted small mt-2 mb-0">Skyworth</p>
                 <h6>Skyworth 40” 40E55G Smart Android FHD</h6>
-                <p class="text-success"><span class="price" data-price-usd="67237.00">67237.00</span></p>
+                <p class="text-success">$67237.00</p>
                 <p>⭐⭐⭐⭐</p>
                 <p class="text-primary tv-stock">● მარაგშია, 9 რაოდენობა</p>
               </div>
@@ -635,7 +611,7 @@
                 <img src="https://pcshop.ge/wp-content/uploads/2025/11/I35911.jpg" alt="TV 8">
                 <p class="text-muted small mt-2 mb-0">Hisense</p>
                 <h6>Hisense 58” 58E7Q Smart 4K</h6>
-                <p class="text-success"><span class="price" data-price-usd="7424.00">7424.00</span></p>
+                <p class="text-success">$7424.00</p>
                 <p>⭐⭐⭐⭐⭐</p>
                 <p class="text-primary tv-stock">● მარაგშია, 50 რაოდენობა</p>
               </div>
@@ -703,7 +679,7 @@
         <span class="color-swatch" style="background-color:#E5A8AF;" data-main="https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2Ffdbaf9d9-9886-4139-ae06-3bd53b7e6467_Thumb.jpeg&w=640&q=100"
         data-thumbs="https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2Ffdbaf9d9-9886-4139-ae06-3bd53b7e6467_Thumb.jpeg&w=640&q=100,https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2F338c97ef-c3fd-4639-85e2-ba18129ee60f_Thumb.jpeg&w=640&q=100,https://zoommer.ge/_next/image?url=https%3A%2F%2Fs3.zoommer.ge%2Fsite%2Fe960c2ea-89cd-4c92-89fa-851f7ca0daef_Thumb.jpeg&w=640&q=100"></span>
       </div>
-      <div class="mb-2"><strong>ფასი:</strong> <span class="text-success fs-4 price" data-price-usd="87.75">87.75</span></div>
+      <div class="mb-2"><strong>ფასი:</strong> <span class="text-success fs-4">$87.75</span></div>
             <div class="d-flex gap-3">
         <button id="add-to-cart" class="btn btn-info text-white w-50 purchase-btn">
            კალათაში დამატება
@@ -806,7 +782,7 @@
     <div class="row text-center text-md-start">
       <div class="col-md-3 mb-3">
         <img src="https://img.icons8.com/ios-filled/50/000000/delivery.png" width="30" alt="Delivery" />
-        <p class="fw-bold mb-1">უფასო მიტანის სერვისი <span class="price" data-price-usd="1000">1000</span>+ შეკვეთებზე</p>
+        <p class="fw-bold mb-1">უფასო მიტანის სერვისი $1000+ შეკვეთებზე</p>
         <p class="text-muted small">We deliver in 48 hours max!</p>
       </div>
       <div class="col-md-3 mb-3">
@@ -866,7 +842,7 @@
 
     <!-- Column 3 -->
       <div class="col-md-3 mb-4">
-        <h6 class="fw-bold">შემდეგი ინფორმაცია</h6>
+        <h6 class="fw-bold">საიტის მოკლე აღწერა</h6>
         <p style="font-size: 14px; line-height: 1.6;">
           Tech Market წარმოადგენს თანამედროვე ონლაინ მაღაზიას, 
           სადაც შეგხვდებათ მაღალი ხარისხის ტექნიკა — 
@@ -899,6 +875,83 @@
     </div>
   </div>
  </footer>
+  <!-- Payment Modal -->
+  <div id="paymentModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title">🛒 გადახდა</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cartSummary" class="mb-3 p-3 bg-light rounded">
+            <h6 class="fw-bold">შეკვეთის შეჯამება</h6>
+            <p id="cartItemsInfo" class="text-muted mb-0">0 ნივთი კალათაში</p>
+          </div>
+
+          <h6 class="fw-bold mb-3">აირჩიეთ გადახდის მეთოდი</h6>
+          <div class="d-grid gap-2 mb-3">
+            <button type="button" class="btn btn-outline-primary payment-method-btn" data-method="visa">
+              <i class="bi bi-credit-card"></i> Visa
+            </button>
+            <button type="button" class="btn btn-outline-primary payment-method-btn" data-method="mastercard">
+              <i class="bi bi-credit-card"></i> Mastercard
+            </button>
+            <button type="button" class="btn btn-outline-primary payment-method-btn" data-method="amex">
+              <i class="bi bi-credit-card"></i> Amex
+            </button>
+            <button type="button" class="btn btn-outline-primary payment-method-btn" data-method="paypal">
+              <i class="bi bi-wallet2"></i> PayPal
+            </button>
+          </div>
+
+          <div id="paymentForm" style="display: none;">
+            <hr>
+            <h6 class="fw-bold mb-3">შეიყვანეთ ბარათის დეტალები</h6>
+            <form id="creditCardForm">
+              <div class="mb-3">
+                <label for="cardName" class="form-label">სახელი გვარი</label>
+                <input type="text" class="form-control" id="cardName" placeholder="გიორგი ქემაშვილი" required>
+              </div>
+              <div class="mb-3">
+                <label for="cardNumber" class="form-label">ბარათის ნომერი</label>
+                <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="expiryDate" class="form-label">ვადა (MM/YY)</label>
+                  <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="cvv" class="form-label">CVV</label>
+                  <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="4" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-success w-100">ყიდვის დასრულება</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Message Modal -->
+  <div id="successModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content text-center">
+        <div class="modal-body p-5">
+          <div style="font-size: 3rem; color: #28a745; margin-bottom: 20px;">
+            ✓
+          </div>
+          <h4 class="fw-bold text-success mb-3">ტრანზაქცია შესრულებულია!</h4>
+          <p class="text-muted mb-1">გმადლობთ ყიდვისთვის.</p>
+          <p id="successMessage" class="text-muted mb-4">თქვენი გადახდა დამუშავდა.</p>
+          <button type="button" class="btn btn-success" data-bs-dismiss="modal">დახურვა</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Chatbot widget -->
   <div id="chatbot-root">
     <button id="chatbot-toggle" aria-label="Open chat" title="Support">
@@ -906,30 +959,17 @@
     </button>
     <div id="chatbot-window" aria-hidden="true">
       <div class="chat-header">
-        <strong>Tech Market Assistant</strong>
+        <strong>Tech Market ასისტენტი</strong>
         <button id="chatbot-close" aria-label="Close chat">✕</button>
       </div>
       <div id="chatbot-messages" class="chat-messages" role="log" aria-live="polite"></div>
-      <div class="chat-controls">
-        <div class="chat-price-selector">
-          <label for="chatbot-price" class="visually-hidden">Price range</label>
-          <select id="chatbot-price" aria-label="Choose price range">
-            <option value="any">Any price</option>
-            <option value="100-300" data-low="100" data-high="300">100-300</option>
-            <option value="300-800" data-low="300" data-high="800">300-800</option>
-            <option value="800-2000" data-low="800" data-high="2000">800-2000</option>
-            <option value="2000+" data-low="2000" data-high="+">2000+</option>
-          </select>
-          <button id="chatbot-price-apply" class="btn btn-sm btn-primary">Find</button>
-        </div>
-        <form id="chatbot-form" class="chat-form">
-          <input id="chatbot-input" type="text" placeholder="Ask about products, orders, or recommendations..." autocomplete="off" />
-          <button type="submit">Send</button>
-        </form>
-      </div>
+      <form id="chatbot-form" class="chat-form">
+        <input id="chatbot-input" type="text" placeholder="იკითხეთ პროდუქტებზე, შეკვეთებზე ან რეკომენდაციებზე..." autocomplete="off" />
+        <button type="submit">გაგზავნა</button>
+      </form>
     </div>
   </div>
-  <script src="js/script.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="js/script.js"></script>
 </body>
 </html>
